@@ -1,0 +1,113 @@
+<mat-card style="width:70%; margin: 50px auto">
+    <mat-card-header>
+        <mat-card-title><p>Lista de Tareas</p></mat-card-title>
+    </mat-card-header>
+  <mat-card-content>
+        <!-- <button mat-stroked-button color="primary" (click)="Nuevo()">Agregar Tarea</button> -->
+    <table mat-table [dataSource]="listaTareas" class="mat-elevation-z8" style="margin-top:20px">
+
+  <!--- Note that these columns can be defined in any order.
+        The actual rendered columns are set as a property on the row definition" -->
+
+  <!-- Position Column -->
+  <ng-container matColumnDef="Titulo">
+    <th mat-header-cell *matHeaderCellDef>Titulo</th>
+    <td mat-cell *matCellDef="let element"> {{element.Titulo}} </td>
+  </ng-container>
+
+  <!-- Name Column -->
+  <ng-container matColumnDef="Descripcion">
+    <th mat-header-cell *matHeaderCellDef>Descripcion</th>
+    <td mat-cell *matCellDef="let element"> {{element.Descripcion}} </td>
+  </ng-container>
+
+  <!-- Weight Column -->
+  <ng-container matColumnDef="Estado">
+    <th mat-header-cell *matHeaderCellDef>Estado</th>
+    <td mat-cell *matCellDef="let element"> {{element.Estado}} </td>
+  </ng-container>
+
+  <!-- Symbol Column -->
+  <ng-container matColumnDef="FechaCreacion">
+    <th mat-header-cell *matHeaderCellDef>FechaCreacion</th>
+    <td mat-cell *matCellDef="let element"> {{element.FechaCreacion}} </td>
+  </ng-container>
+
+  <!-- Symbol Column -->
+  <ng-container matColumnDef="FechaActualizacion">
+    <th mat-header-cell *matHeaderCellDef>FechaActualizacion</th>
+    <td mat-cell *matCellDef="let element"> {{element.FechaActualizacion}} </td>
+  </ng-container>
+
+    <!-- Symbol Column -->
+  <ng-container matColumnDef="Accion">
+    <th mat-header-cell *matHeaderCellDef>Accion</th>
+        <td mat-cell *matCellDef="let element">
+            <!-- <button mat-icon-button color="primary" (click)="Editar(element)">
+                <mat-icon>Estado</mat-icon>
+            </button>
+            <button mat-icon-button color="primary" (click)="Editar(element)">
+                <mat-icon>Editar</mat-icon>
+            </button> -->
+            <button mat-icon-button color="warn" (click)="Eliminar(element)">
+                <mat-icon>Eliminar</mat-icon>
+            </button>
+        </td>
+  </ng-container>
+
+  <tr mat-header-row *matHeaderRowDef="columnas"></tr>
+  <tr mat-row *matRowDef="let row; columns: columnas;"></tr>
+</table>
+  </mat-card-content>
+</mat-card>
+
+
+<!-- Carga jQuery si no lo tienes -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<script>
+$(document).ready(function () {
+    console.log("🔹 Cargando lista de tareas...");
+
+    $.ajax({
+        url: "https://localhost:5051/ControladorTareas/Listar", // tu endpoint del backend
+        method: "GET",
+        dataType: "json",
+        success: function (response) {
+            console.log("✅ Datos recibidos:", response);
+
+            // Si tu backend responde con { mensaje: "ok", respuesta: [...] }
+            const tareas = response.respuesta || [];
+
+            if (tareas.length === 0) {
+                console.warn("No hay tareas para mostrar.");
+                return;
+            }
+
+            let rows = "";
+            tareas.forEach(t => {
+                rows += `
+                    <tr>
+                        <td>${t.titulo || t.Titulo}</td>
+                        <td>${t.descripcion || t.Descripcion}</td>
+                        <td>${t.estado || t.Estado}</td>
+                        <td>${t.fechaCreacion ? new Date(t.fechaCreacion).toLocaleString() : ''}</td>
+                        <td>${t.fechaActualizacion ? new Date(t.fechaActualizacion).toLocaleString() : ''}</td>
+                        <td>
+                            <button class="btn-editar" data-id="${t.idTarea}">✏️</button>
+                            <button class="btn-eliminar" data-id="${t.idTarea}">🗑️</button>
+                        </td>
+                    </tr>`;
+            });
+
+            // Inyecta las filas en la tabla
+            $("table.mat-elevation-z8 tbody").remove(); // elimina cualquier body previo
+            $("table.mat-elevation-z8").append(`<tbody>${rows}</tbody>`);
+        },
+        error: function (xhr, status, error) {
+            console.error("❌ Error al obtener tareas:", status, error);
+            alert("Error al cargar las tareas. Revisa la consola.");
+        }
+    });
+});
+</script>
