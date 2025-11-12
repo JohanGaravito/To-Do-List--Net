@@ -1,0 +1,108 @@
+[
+  {
+    "ContainingType": "PruebaAngular_Net.Controllers.ControladorTareas",
+    "Method": "Editar",
+    "RelativePath": "ControladorTareas/Editar",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "objeto",
+        "Type": "PruebaAngular_Net.Model.Tarea",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "PruebaAngular_Net.Controllers.ControladorTareas",
+    "Method": "EliminarProducto",
+    "RelativePath": "ControladorTareas/EliminarProducto/{IdTarea}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "IdTarea",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "PruebaAngular_Net.Controllers.ControladorTareas",
+    "Method": "Guardar",
+    "RelativePath": "ControladorTareas/Guardar",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "objeto",
+        "Type": "PruebaAngular_Net.Model.Tarea",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "PruebaAngular_Net.Controllers.ControladorTareas",
+    "Method": "Listar",
+    "RelativePath": "ControladorTareas/Listar",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "PruebaAngular_Net.Controllers.ControladorUsuario",
+    "Method": "Editar",
+    "RelativePath": "ControladorUsuario/Editar",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "usuario",
+        "Type": "PruebaAngular_Net.Model.Usuario",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "PruebaAngular_Net.Controllers.ControladorUsuario",
+    "Method": "EliminarProducto",
+    "RelativePath": "ControladorUsuario/EliminarUsuario/{IdUsuario}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "IdUsuario",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "PruebaAngular_Net.Controllers.ControladorUsuario",
+    "Method": "Guardar",
+    "RelativePath": "ControladorUsuario/Guardar",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "usuaario",
+        "Type": "PruebaAngular_Net.Model.Usuario",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  }
+]
