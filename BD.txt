@@ -1,0 +1,51 @@
+CREATE DATABASE ToDoList;
+GO
+USE ToDoList;
+GO
+/*drop database ToDoListDB*/
+
+-- 1. Usuarios (login)
+CREATE TABLE Usuario (
+    IdUsuario INT IDENTITY(1,1) PRIMARY KEY,
+    Nombre VARCHAR(40) NOT NULL,
+    Email VARCHAR(40) NOT NULL UNIQUE,
+    Contrasena VARCHAR(255) NOT NULL,
+    FechaRegistro DATETIME  DEFAULT GETDATE(),
+    Activo varchar(40)
+);
+
+
+ --drop table  Usuario;
+-- 2. Tareas
+CREATE TABLE Tarea (
+    IdTarea INT IDENTITY(1,1) PRIMARY KEY,
+    Titulo VARCHAR(150) NOT NULL,
+    Descripcion VARCHAR(MAX) NULL,
+    Estado VARCHAR(40),
+    FechaCreacion DATETIME DEFAULT GETDATE(),
+    FechaActualizacion DATETIME NULL
+);
+go
+
+select * from Usuario
+
+
+INSERT INTO Tarea (Titulo, Descripcion, Estado, FechaActualizacion)
+VALUES 
+('Diseñar interfaz de usuario', 'Diseño de pantallas principales para el módulo de tareas', 'Pendiente', NULL),
+
+('Implementar API de autenticación', 'Crear endpoints de login y registro de usuarios', 'Completada', GETDATE()),
+
+('Pruebas unitarias del backend', 'Verificar controladores y servicios con datos simulados', 'Pendiente', NULL),
+
+('Documentar endpoints de la API', 'Actualizar Swagger con ejemplos de uso', 'Completada', GETDATE()),
+
+('Optimizar consultas SQL', 'Revisar índices y tiempos de respuesta del módulo de reportes', 'Pendiente', NULL);
+
+
+INSERT INTO Usuario (Nombre, Email, Contrasena, Activo)
+VALUES ('Johan Pérez', 'johan.perez@example.com', 'hash1234', 'S'),
+       ('Daniela Gómez', 'daniela.gomez@example.com', 'hash5678', 'S');
+
+
+
